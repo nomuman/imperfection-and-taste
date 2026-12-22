@@ -1,0 +1,25 @@
+name: 資料メモ
+description: 記事、論文、本、作品から気になったことを残す
+title: "資料メモ｜"
+body:
+  - type: markdown
+    attributes:
+      value: 公開されるメモです。公開できる出典と、自分の言葉での要約を残してください。
+  - type: textarea
+    id: source
+    attributes:
+      label: 出典
+      description: URLまたは書名。分かれば著者、年、ページも。
+      placeholder: 例　岡倉天心『茶の本』第四章「茶室」
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: どこが気になった？
+      placeholder: 例　生花のある茶室で花の絵を掛けない。画面の重複をどう考えるか。
+  - type: textarea
+    id: question
+    attributes:
+      label: 次に確かめたいこと
+      description: 反例や、関連するノートのリンクもここに。
