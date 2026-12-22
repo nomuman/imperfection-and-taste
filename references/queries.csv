@@ -1,0 +1,55 @@
+﻿テーマ,小テーマ,OpenAlex title.search,取得件数（重複を含む）
+UIと省略,視覚的な混雑と複雑さ,"""visual clutter"" OR ""visual complexity"" OR ""interface complexity""",100
+UIと省略,機能の盛り込みすぎと簡素化,"""feature fatigue"" OR ""feature creep"" OR ""simplicity"" AND (""product design"" OR ""user interfaces"" OR ""usability"" OR ""website"") OR ""minimalist design""",100
+UIと省略,見た目と使いやすさ,"""visual hierarchy"" OR ""visual saliency"" AND ""web"" OR ""website aesthetics"" OR ""aesthetics and usability"" OR ""perceived usability"" AND ""aesthetics"" OR ""visual aesthetics"" AND ""websites""",100
+UIと省略,選択肢の数と負担,"""choice overload"" OR ""overchoice"" OR ""too much choice"" OR ""too many options"" OR ""paradox of choice""",100
+UIと省略,引き算を見落とすとき,"""addition bias"" OR ""additive bias"" OR ""subtractive solutions"" OR ""subtractive changes"" OR ""subtraction neglect""",37
+UIと省略,情報量と判断,"""information overload"" AND (""visual"" OR ""dashboard"" OR ""decision making"" OR ""interface"" OR ""websites"")",65
+AIと創作,生成AIが発想と設計に及ぼす影響,"(""generative AI"" OR ""artificial intelligence"" OR ""text-to-image"" OR ""AI tools"") AND (""designers"" OR ""design fixation"" OR ""ideation"" OR ""design process"")",100
+AIと創作,人とAIの共同制作,"""co-creativity"" OR ""co-creative systems"" OR ""human-AI co-creation"" OR ""co-creative AI""",100
+AIと創作,作者性・多様性・作品の評価,"(""generative AI"" OR ""AI-generated"" OR ""artificial intelligence"" OR ""AI art"") AND (""aesthetic"" OR ""authorship"" OR ""art appreciation"" OR ""diversity of"" OR ""homogenization"" OR ""agency"" OR ""creative writing"")",100
+AIと創作,インターフェースの生成と設計,"(""generative AI"" OR ""LLM"") AND (""user interface"" OR ""UI design"" OR ""UI generation"" OR ""interface design"")",97
+AIと創作,長い応答への偏り・発想の固定,"""verbosity bias"" OR ""verbosity"" AND ""language models"" OR ""generative AI"" AND ""fixation""",14
+制約と創造性,制約・時間・資源と創造性,"""creative constraints"" OR ""creativity"" AND (""constraints"" OR ""scarcity"" OR ""limitations"" OR ""time pressure"" OR ""restrictive"")",100
+制約と創造性,見本・固着・寝かせる時間,"""creativity"" AND (""fixation"" OR ""incubation"" OR ""examples"" OR ""inspiration"")",100
+制約と創造性,裁量・制限と発想の成果,"(""creative performance"" OR ""idea generation"" OR ""creative thinking"" OR ""creative work"") AND (""constraints"" OR ""scarcity"" OR ""time pressure"" OR ""autonomy"" OR ""limits"" OR ""restrictions"")",65
+制約と創造性,手元の材料が思考を変える,"""bricolage"" AND (""creativity"" OR ""design"" OR ""art"") OR ""material engagement""",100
+作り手の判断,初案への固着と設計の手がかり,"""design fixation"" OR ""design heuristics"" OR ""design expertise"" OR ""design cognition"" OR ""design strategies"" AND ""designers""",100
+作り手の判断,問題の捉え直しと設計の思考,"""design reasoning"" OR ""design framing"" OR ""problem framing"" AND ""design"" OR ""problem solution"" AND ""design"" OR ""reflective practice"" AND ""design"" OR ""designerly ways"" OR ""design moves""",100
+作り手の判断,熟練者・初心者の発想とスケッチ,"""designers"" AND (""inspiration"" OR ""sketching"" OR ""cognitive"" OR ""expert"" OR ""novice"" OR ""analogy"" OR ""creativity"" OR ""creative"" OR ""empathy"")",100
+作り手の判断,類推・着想・判断,"""analogical design"" OR ""design by analogy"" OR ""design inspiration"" OR ""design judgment"" OR ""design judgement""",100
+作り手の判断,デザイン思考と意思決定,"""design thinking"" AND (""expertise"" OR ""framing"" OR ""sketching"" OR ""novice"" OR ""decision making"")",86
+不完全さと美,不完全・非対称・わびさび,"(""aesthetics"" OR ""aesthetic"" OR ""beauty"" OR ""appreciation"" OR ""perfection"") AND (""imperfection"" OR ""imperfect"" OR ""incompleteness"" OR ""asymmetry"" OR ""imperfections"" OR ""incomplete"" OR ""irregularity"") OR ""wabi sabi"" OR ""kintsugi""",100
+不完全さと美,曖昧さ・ひらめき・処理のしやすさ,"(""aesthetic"" OR ""art appreciation"") AND (""ambiguity"" OR ""fluency"" OR ""insight"" OR ""disfluency"")",100
+不完全さと美,複雑さ・目新しさ・対称性,"""aesthetic"" AND (""symmetry"" OR ""complexity"" OR ""novelty"" OR ""typicality"" OR ""simplicity"")",100
+不完全さと美,欠けた部分を補って見る,"""Gestalt"" AND (""perception"" OR ""aesthetics"" OR ""closure"") OR ""perceptual completion"" OR ""illusory contours"" AND ""completion"" OR ""amodal completion"" OR ""negative space"" AND ""design""",100
+不完全さと美,不完全・非対称・わびさび,"""imperfection"" OR ""wabi-sabi"" OR ""aesthetic imperfection"" OR ""beauty of imperfection"" OR ""kintsugi""",100
+予測とリズム,音や和音の期待と緊張,"""musical expectations"" OR ""musical expectation"" OR ""musical expectancy"" OR ""musical tension"" OR ""melodic expectation"" OR ""harmonic expectancy""",100
+予測とリズム,予想・驚き・快感,"""musical pleasure"" OR ""music reward"" OR ""music"" AND (""pleasure"" OR ""uncertainty"" OR ""surprise"")",100
+予測とリズム,シンコペーションとグルーヴ,"""syncopation"" OR ""groove"" AND (""rhythm"" OR ""music"" OR ""pleasure"" OR ""movement"" OR ""musical"") OR ""rhythmic complexity""",100
+予測とリズム,拍の知覚と予測,"""rhythmic expectation"" OR ""rhythmic prediction"" OR ""beat perception"" OR ""musical rhythm"" AND (""perception"" OR ""anticipation"" OR ""prediction"" OR ""synchronization"" OR ""expectation"")",100
+食感・反復・飽き,単純接触と好意,"""mere exposure"" OR ""mere-exposure effect""",100
+食感・反復・飽き,聴き直す・食べ慣れる,"(""repeated exposure"" OR ""repetition"" OR ""repeated listening"" OR ""familiarity"" OR ""satiation"") AND (""liking"" OR ""music preference"" OR ""hedonic"" OR ""aesthetic"" OR ""food preferences"")",100
+食感・反復・飽き,飽きと変化を求める気持ち,"""sensory specific satiety"" OR ""hedonic decline"" OR ""variety seeking"" AND (""consumers"" OR ""food"" OR ""choice"")",100
+食感・反復・飽き,好みの形成と変化,"(""preferences"" OR ""preference"" OR ""taste"") AND (""development"" OR ""change"" OR ""stability"" OR ""formation"" OR ""evolution"" OR ""lifespan"") AND (""aesthetic"" OR ""food"" OR ""art"" OR ""music"" OR ""musical"")",100
+忘却と記憶,要点と細部,"""gist memory"" OR ""gist and detail"" OR ""gist"" AND (""episodic memory"" OR ""forgetting"" OR ""autobiographical"" OR ""verbatim"") OR ""memory for gist""",100
+忘却と記憶,経験の抽象化と一般化,"(""forgetting"" OR ""memory"") AND (""category learning"" OR ""abstraction"" OR ""schema formation"" OR ""generalization"")",100
+忘却と記憶,忘却が役立つ条件,"""adaptive forgetting"" OR ""adaptive value of forgetting"" OR ""benefits of forgetting"" OR ""selective forgetting"" OR ""forgetting"" AND (""creativity"" OR ""generalization"" OR ""abstraction"" OR ""category learning"")",100
+忘却と記憶,音楽・懐かしさと自伝的記憶,"""music evoked autobiographical memories"" OR ""autobiographical memory"" AND (""nostalgia"" OR ""music"" OR ""reminiscence"" OR ""identity"")",100
+センスと学習,美的感受性と好み,"""aesthetic sensitivity"" OR ""aesthetic preferences"" OR ""aesthetic judgments"" OR ""aesthetic preference"" OR ""aesthetic judgement""",100
+センスと学習,作品の見方と専門知識,"(""expertise"" OR ""expert"" OR ""novice"" OR ""experts"" OR ""training"" OR ""knowledge"") AND (""art appreciation"" OR ""art perception"" OR ""aesthetic"" OR ""artworks"" OR ""paintings"") OR ""art expertise""",100
+センスと学習,鑑賞と文脈,"""art appreciation"" OR ""aesthetic experience"" AND (""expertise"" OR ""learning"" OR ""context"")",100
+センスと学習,美的な判断の個人差,"""aesthetic taste"" OR ""individual differences"" AND (""beauty"" OR ""aesthetic"" OR ""aesthetics"") OR ""aesthetic value"" AND ""art""",100
+文化と身体,文化資本・階層と趣味,"""cultural taste"" OR ""cultural tastes"" OR ""habitus"" AND ""taste"" OR ""taste and class"" OR ""cultural omnivore"" OR ""cultural distinction"" OR ""cultural capital"" AND ""taste""",100
+文化と身体,音楽の趣味と社会,"""musical taste"" OR ""music taste"" OR ""music preferences"" AND (""personality"" OR ""cultural"" OR ""social"")",100
+文化と身体,人類学・見方を学ぶ過程,"""anthropology of art"" OR ""anthropology of aesthetics"" OR ""skilled vision"" OR ""education of attention"" OR ""sensory apprenticeship""",100
+文化と身体,暮らし・工芸・美意識,"""everyday aesthetics"" OR ""japanese aesthetics"" OR ""aesthetics"" AND (""craft"" OR ""cross cultural"" OR ""Bourdieu"" OR ""anthropology"")",100
+文化と身体,手仕事と暗黙知,"""craft"" AND (""skilled"" OR ""apprenticeship"" OR ""skill"" OR ""tacit knowledge"" OR ""embodied"")",100
+受け手の想像,受け手に合わせた伝え方と共通理解,"""audience design"" OR ""common ground"" AND ""communication""",100
+受け手の想像,相手の視点を取る,"""perspective taking"" AND (""communication"" OR ""referential"" OR ""production"" OR ""comprehension"" OR ""audience"" OR ""speaker"" OR ""listener"") OR ""recipient design"" AND (""talk"" OR ""conversation"" OR ""interaction"")",100
+受け手の想像,言葉の足し引きと対象の特定,"""referring expressions"" AND (""informativeness"" OR ""overspecification"" OR ""redundancy"" OR ""redundant"" OR ""context"" OR ""production"" OR ""generation"") OR ""overinformativeness"" OR ""redundant adjectives"" OR ""referential communication""",100
+受け手の想像,余分な情報が助けになるとき・邪魔になるとき,"""expertise reversal"" OR ""redundancy effect"" OR ""seductive details"" OR ""coherence principle"" OR ""curse of knowledge""",100
+親切と共感,受けた行為を別の人に返す,"""upstream reciprocity"" OR ""paying it forward"" OR ""pay it forward"" OR ""generalized reciprocity"" OR ""generalised reciprocity""",100
+親切と共感,感謝と助け合い,"""gratitude"" AND (""prosocial"" OR ""helping"" OR ""reciprocity"" OR ""generosity"" OR ""kindness"") OR ""prosocial contagion"" OR ""prosocial modeling"" OR ""prosocial model"" OR ""prosocial behavior"" AND ""imitation""",100
+親切と共感,使う人への共感とデザイン,"""empathic design"" OR ""empathy"" AND (""user-centered design"" OR ""designers"" OR ""design process"" OR ""design thinking"") OR ""designing for others"" OR ""empathy in design""",100
+親切と共感,他者の経験と記憶,"""autobiographical"" AND (""creativity"" OR ""creative"" OR ""art"") OR ""vicarious gratitude"" OR ""paying forward""",100

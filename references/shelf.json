@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "categories": {
+    "making": {
+      "name": "作るとき、何を省くか",
+      "parent": null,
+      "summary": "",
+      "topics": [
+        "ui",
+        "ai",
+        "constraints",
+        "design"
+      ],
+      "insights": []
+    },
+    "experiencing": {
+      "name": "何を心地よく感じるか",
+      "parent": null,
+      "summary": "",
+      "topics": [
+        "aesthetics",
+        "music",
+        "preference",
+        "memory"
+      ],
+      "insights": []
+    },
+    "relating": {
+      "name": "誰との経験がセンスを育てるか",
+      "parent": null,
+      "summary": "",
+      "topics": [
+        "taste",
+        "culture",
+        "recipient",
+        "giving"
+      ],
+      "insights": []
+    }
+  }
+}

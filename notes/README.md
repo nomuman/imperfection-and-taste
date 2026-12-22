@@ -1,6 +1,6 @@
 # 研究記録
 
-[トップへ](../README.md)　／　[資料メモを残す](https://github.com/nomuman/imperfection-and-taste/issues/new?template=source.yml)
+[トップへ](../README.md)　／　[文献目録](../references/README.md)　／　[資料メモを残す](https://github.com/nomuman/imperfection-and-taste/issues/new?template=source.yml)
 
 ## 2026年12月22日
 

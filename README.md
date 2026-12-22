@@ -6,4 +6,4 @@ AIが作った画面から、説明を一行消す。誰のために、何を残
 
 [「タピオカが一粒も来なかった一口」を読む](notes/2026-12-22-rhythm.md)
 
-[研究記録の目次](notes/README.md)
+[研究記録の目次](notes/README.md)　／　[文献目録](references/README.md)
