@@ -28,10 +28,10 @@ AIと創作,長い応答への偏り・発想の固定,"""verbosity bias"" OR ""
 予測とリズム,予想・驚き・快感,"""musical pleasure"" OR ""music reward"" OR ""music"" AND (""pleasure"" OR ""uncertainty"" OR ""surprise"")",100
 予測とリズム,シンコペーションとグルーヴ,"""syncopation"" OR ""groove"" AND (""rhythm"" OR ""music"" OR ""pleasure"" OR ""movement"" OR ""musical"") OR ""rhythmic complexity""",100
 予測とリズム,拍の知覚と予測,"""rhythmic expectation"" OR ""rhythmic prediction"" OR ""beat perception"" OR ""musical rhythm"" AND (""perception"" OR ""anticipation"" OR ""prediction"" OR ""synchronization"" OR ""expectation"")",100
-食感・反復・飽き,単純接触と好意,"""mere exposure"" OR ""mere-exposure effect""",100
-食感・反復・飽き,聴き直す・食べ慣れる,"(""repeated exposure"" OR ""repetition"" OR ""repeated listening"" OR ""familiarity"" OR ""satiation"") AND (""liking"" OR ""music preference"" OR ""hedonic"" OR ""aesthetic"" OR ""food preferences"")",100
-食感・反復・飽き,飽きと変化を求める気持ち,"""sensory specific satiety"" OR ""hedonic decline"" OR ""variety seeking"" AND (""consumers"" OR ""food"" OR ""choice"")",100
-食感・反復・飽き,好みの形成と変化,"(""preferences"" OR ""preference"" OR ""taste"") AND (""development"" OR ""change"" OR ""stability"" OR ""formation"" OR ""evolution"" OR ""lifespan"") AND (""aesthetic"" OR ""food"" OR ""art"" OR ""music"" OR ""musical"")",100
+反復と好み,単純接触と好意,"""mere exposure"" OR ""mere-exposure effect""",100
+反復と好み,聴き直す・食べ慣れる,"(""repeated exposure"" OR ""repetition"" OR ""repeated listening"" OR ""familiarity"" OR ""satiation"") AND (""liking"" OR ""music preference"" OR ""hedonic"" OR ""aesthetic"" OR ""food preferences"")",100
+反復と好み,飽きと変化を求める気持ち,"""sensory specific satiety"" OR ""hedonic decline"" OR ""variety seeking"" AND (""consumers"" OR ""food"" OR ""choice"")",100
+反復と好み,好みの形成と変化,"(""preferences"" OR ""preference"" OR ""taste"") AND (""development"" OR ""change"" OR ""stability"" OR ""formation"" OR ""evolution"" OR ""lifespan"") AND (""aesthetic"" OR ""food"" OR ""art"" OR ""music"" OR ""musical"")",100
 忘却と記憶,要点と細部,"""gist memory"" OR ""gist and detail"" OR ""gist"" AND (""episodic memory"" OR ""forgetting"" OR ""autobiographical"" OR ""verbatim"") OR ""memory for gist""",100
 忘却と記憶,経験の抽象化と一般化,"(""forgetting"" OR ""memory"") AND (""category learning"" OR ""abstraction"" OR ""schema formation"" OR ""generalization"")",100
 忘却と記憶,忘却が役立つ条件,"""adaptive forgetting"" OR ""adaptive value of forgetting"" OR ""benefits of forgetting"" OR ""selective forgetting"" OR ""forgetting"" AND (""creativity"" OR ""generalization"" OR ""abstraction"" OR ""category learning"")",100

@@ -1,14 +1,18 @@
-# タピオカが一粒も来ない一口も、楽しさの一部か。
+# 何度も触れるうちに、好きになるものと飽きるものはどう違うか。
 
-[文献目録](../README.md)　／　[引用をたどる](../trails.md#preference)　／　全111件
+[文献目録](../README.md)　／　[引用をたどる](../trails.md#preference)　／　全110件
 
-粒が好きなのか、数が変わることが好きなのか、次の数を知らないのが好きなのか。一口の中の変化、何口かの違い、何日も続くマイブームを分けてみる。
+何度も聴きたい曲もあれば、しばらく聴くと別の曲を探したくなることもある。繰り返すことで生まれる親しみと、新しいものを求める気持ちを考える。
 
-## メモのある資料　9件
+## メモのある資料　8件
 
-- [パール状澱粉の調理に関する研究（第1報） タピオカパールの加熱方法について](https://www.jstage.jst.go.jp/article/jhej1987/40/5/40_5_363/_article/-char/ja/)  
-  平尾和子・西岡育・高橋節子 · 1989　論文  
-  加熱方法を変えてタピオカ一粒の弾力や芯の残り方と好みを比較。粒の数とは別に、粒そのものの何がうれしいか。
+- [Repeated Listening Increases the Liking for Music Regardless of Its Complexity: Implications for the Appreciation and Aesthetics of Music](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2017.00147/full)  
+  Guy Madison ほか · 2017　論文  
+  40の音楽抜粋を約4週間にわたって各28回提示した。複雑さのどの水準でも、聴き重ねるにつれて平均の好感度が上がった。  
+  **読むときの注意**　予測できること自体が原因か、この先も飽きないかは分からない。
+
+<details>
+<summary>食感と好みに関する研究　7件</summary>
 
 - [Perception and liking of yogurts with different degrees of granularity in relation to ethnicity, preferred oral processing and lingual tactile acuity](https://doi.org/10.1016/j.foodqual.2020.104158)  
   Jing Liu, Anne C. Bech, Sandra Stolzenbach Waehrens, Wender L. P. Bredie · 2021　論文  
@@ -38,10 +42,7 @@
   Marco Santagiuliana, Marianna Christaki, Betina Piqueras-Fiszman, Elke Scholten, Markus Stieger · 2018　論文  
   スープとゲルに粒を混ぜると、粒径に応じてざらつきから粒の存在感へと印象が変化。食感の差だけで好感度は上がらなかった。
 
-- [Repeated Listening Increases the Liking for Music Regardless of Its Complexity: Implications for the Appreciation and Aesthetics of Music](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2017.00147/full)  
-  Guy Madison ほか · 2017　論文  
-  40の音楽抜粋を約4週間にわたって各28回提示した。複雑さのどの水準でも、聴き重ねるにつれて平均の好感度が上がった。  
-  **読むときの注意**　予測できること自体が原因か、この先も飽きないかは分からない。
+</details>
 
 ## 書誌から選んだ候補　102件
 

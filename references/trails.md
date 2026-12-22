@@ -4,7 +4,7 @@
 
 12本の起点から、先行研究と後続研究を探した。目録に収めた関連文献は重複を除いて302件。どちらの論文がもう一方を参照したかを示している。引用先の結論を支持したかどうかは個々に確認したい。
 
-[UIと省略](#ui)　／　[AIと創作](#ai)　／　[制約と創造性](#constraints)　／　[作り手の判断](#design)　／　[不完全さと美](#aesthetics)　／　[予測とリズム](#music)　／　[食感・反復・飽き](#preference)　／　[忘却と記憶](#memory)　／　[センスと学習](#taste)　／　[文化と身体](#culture)　／　[受け手の想像](#recipient)　／　[親切と共感](#giving)
+[UIと省略](#ui)　／　[AIと創作](#ai)　／　[制約と創造性](#constraints)　／　[作り手の判断](#design)　／　[不完全さと美](#aesthetics)　／　[予測とリズム](#music)　／　[反復と好み](#preference)　／　[忘却と記憶](#memory)　／　[センスと学習](#taste)　／　[文化と身体](#culture)　／　[受け手の想像](#recipient)　／　[親切と共感](#giving)
 
 <a id="ui"></a>
 
@@ -248,7 +248,7 @@
 
 <a id="preference"></a>
 
-## 食感・反復・飽き
+## 反復と好み
 
 **起点**　[Repeated Listening Increases the Liking for Music Regardless of Its Complexity: Implications for the Appreciation and Aesthetics of Music](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2017.00147/full)　Guy Madison ほか · 2017
 
