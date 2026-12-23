@@ -2,6 +2,11 @@
 
 [トップへ](../README.md)　／　[文献目録](../references/README.md)　／　[資料メモを残す](https://github.com/nomuman/imperfection-and-taste/issues/new?template=source.yml)
 
+## 2026年12月23日
+
+- [迷う時間は省く。味わう時間は残す。](2026-12-23-shingon.md)　「まいにち真言」の二つの試作から、画面を閉じた後に残るものを考える。
+- [「玄関で靴をそろえる」と書くと、何が変わるか](../experiments/02-shingon.md)　見出しと絵を別々に変える実験案。未実施。
+
 ## 2026年12月22日
 
 - [「親切な画面」から何を省くか](2026-12-22-omission.md)　説明文、色、導線の事例と、作る側と使う側の評価のずれ。
