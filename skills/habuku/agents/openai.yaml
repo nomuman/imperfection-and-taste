@@ -1,0 +1,13 @@
+interface:
+  display_name: HABUKU｜省く
+  short_description: 画面や文章から迷う手間を省き、受け手が味わう時間を残す
+  default_prompt: $habuku この画面を、閉じたあとに何が残るかまで考えて、大胆に省いて。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
