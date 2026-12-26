@@ -33,6 +33,10 @@
   .problem td { font-weight: 700 }
   .small { color: #4c6155; font-size: .9rem }
   strong { color: #143f38 }
+  #revisit summary { min-height: 44px; cursor: pointer; color: #174d41 }
+  #revisit label, #revisit select { display: block; margin-block: .4rem }
+  #revisit select { width: 100% }
+  #sheet table { margin-top: .6rem }
   .choices { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem }
   [hidden] { display: none }
 </style>
@@ -138,8 +142,7 @@
     }));
     task();
   }
-  function renderList(day, audit) {
-    const panel = $('list');
+  function orderTable(day, audit, expanded) {
     const table = node('table');
     const header = table.createTHead().insertRow();
     for (const title of ['#', t('宛先','Shop'), t('送信','Sent')]) {
@@ -150,7 +153,7 @@
     day.shops.forEach((shop, i) => {
       const number = i + 1;
       const failed = number === day.failure;
-      if (!restored && day.mode !== 0 && !(audit && day.mode === 2 ? number === day.check : failed)) return;
+      if (!expanded && day.mode !== 0 && !(audit && day.mode === 2 ? number === day.check : failed)) return;
       const row = rows.insertRow();
       if (failed) row.className = 'problem';
       const th = node('th', number);
@@ -159,6 +162,12 @@
       row.insertCell().textContent = shop;
       row.insertCell().textContent = failed ? t('失敗','No') : t('成功','Yes');
     });
+    return table;
+  }
+  function renderList(day, audit) {
+    const table = orderTable(day, audit, restored);
+    const rows = table.tBodies[0];
+    const panel = $('list');
     panel.replaceChildren(node('h2', modes()[day.mode], 'mode'), table);
     if (!rows.rows.length) panel.append(node('p', t('全件成功。失敗はありません。', 'All orders sent. No failures.')));
     if (rows.rows.length < 10) panel.append(button(t('全十行を見る', 'Show all ten'), () => {
@@ -211,6 +220,60 @@
     main.append(controls);
     started = performance.now();
   }
+  function revisit(format) {
+    const panel = node('section', '', 'revisit');
+    const round = node('select','','round');
+    const view = node('select','','view');
+    const sheet = node('div','','sheet');
+    sheet.setAttribute('aria-live', 'polite');
+    picks.forEach((x, i) => {
+      const label = t('第','Day ') + (x.dayIndex + 1) + t('日　',' · ') +
+        (x.audit ? t('照合','Invoice') : t('再送','Retry'));
+      round.add(new Option(label, String(i)));
+    });
+    modes().forEach((name, i) => view.add(new Option(name, String(i))));
+    const choose = (element, text) => {
+      const label = node('label', text);
+      label.htmlFor = element.id;
+      panel.append(label, element);
+    };
+    function redraw() {
+      const x = picks[round.selectedIndex];
+      const day = sessions[x.dayIndex];
+      const mode = view.selectedIndex;
+      const table = orderTable({...day, mode}, x.audit, false);
+      sheet.replaceChildren(node('p', t('当日の一覧　','Original list　') + modes()[x.mode] +
+        (x.restored ? t('（全行も開いた）',' (you also opened all rows)') : '')));
+      const key = node('details');
+      key.append(node('summary',t('正解を確かめる','Check answer')),
+                 node('p',format(x.correct),'expected'));
+      sheet.append(node('p',t('自分の回答　','Your answer　') + format(x.choice),'given'),key);
+      if (x.audit) sheet.append(node('strong', t('帳票　','Invoice　') + '#' + day.check + '　' + day.invoice));
+      sheet.append(table);
+      if (!table.tBodies[0].rows.length) sheet.append(node('p', t('全件成功。失敗はありません。','All orders sent. No failures.')));
+      if (x.audit) {
+        const hidden = mode === 1 && day.failure !== day.check;
+        sheet.append(node('p', hidden
+          ? t('照合したい行は一覧にありません。','The invoice row is missing from this view.')
+          : t('照合する行が見えます。','You can see the invoice row.')));
+      }
+    }
+    round.onchange = () => {
+      view.selectedIndex = picks[round.selectedIndex].mode;
+      redraw();
+    };
+    view.onchange = redraw;
+    panel.append(node('h2', t('同じ日に、別の一覧を。','Same shift, different list.')),
+      small(t('当日の最初の表示から、一覧だけを替えてみてください。結果は変わりません。','Start with the original view and change only the list. Your results stay intact.')));
+    choose(round, t('仕事','Task'));
+    choose(view, t('一覧','List'));
+    panel.append(sheet);
+    const missed = picks.findIndex(x => x.choice !== x.correct);
+    const hidden = picks.findIndex(x => x.audit && x.mode === 1);
+    round.selectedIndex = missed === -1 ? hidden : missed;
+    round.onchange();
+    return panel;
+  }
   function receipt(after) {
     frame(t('あなたの二つの仕事', 'Your two jobs'));
     main.append(node('p', t('始める前　','Before　') + modes()[prior]));
@@ -246,6 +309,7 @@
       }
       main.append(slip);
     });
+    main.append(revisit(format));
     const openings = picks.filter(x => x.mode === 1 && x.audit && x.restored).length;
     main.append(node('strong', t(
       '失敗だけを残すと、照合に必要な行は二日とも隠れます。あなたが全行を開いたのは' + openings + '回。次の仕事があるなら、何を残しますか？',
