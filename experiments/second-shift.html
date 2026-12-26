@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>二つめの仕事 · Second shift</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #25342e; background: #f7f4ea; font: 1rem/1.6 system-ui, sans-serif;
+         overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+  main { width: min(calc(100% - 2rem), 35rem); margin: 1.3rem auto 4rem }
+  header { border-top: 3px solid; display: flex; align-items: center; justify-content: space-between;
+           gap: .6rem; flex-wrap: wrap; padding-top: .3rem }
+  h1, h2, p { margin: .7rem 0 }
+  h1 { font: 650 clamp(1.55rem,5vw,2rem)/1.5 Georgia, "Yu Mincho", serif }
+  h2 { font-size: 1.05rem }
+  section, .receipt { padding: .8rem; border: 1px solid #d6d5c8; background: #fff; margin: 1rem auto }
+  .receipt { border-top: .2rem solid #25554b }
+  button, select { font: inherit; min-height: 44px; border-radius: .25rem; padding: .52rem .8rem;
+                   max-width: 100%; cursor: pointer; background: #fff; border: 1px solid #b0b8b2; color: #174d41 }
+  button:disabled { background: #edece6; color: #59665e; border-color: #c0c8c3; cursor: default }
+  :focus-visible { outline: .16rem solid #235a98; outline-offset: .1rem }
+  #preferences button { margin-top: .45rem; text-align: left; width: 100% }
+  #preferences button[aria-pressed=true], .go { color: white; background: #134e43; border-color: #134e43 }
+  #language, #restore, #restart { background: transparent; border: 0; text-decoration: underline; text-underline-offset: .2rem; padding-inline: 0 }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed }
+  th, td { text-align: left; padding: .25rem .15rem; border-top: 1px solid #e8e6df }
+  th:first-child { width: 15% }
+  th:last-child { width: 25% }
+  th { font-weight: 500 }
+  .problem, .mistake { color: #903310; background: #fff1e7 }
+  .problem td { font-weight: 700 }
+  .small { color: #4c6155; font-size: .9rem }
+  strong { color: #143f38 }
+  .choices { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem }
+  [hidden] { display: none }
+</style>
+<main>
+  <header><b id="heading"></b><button id="language"></button></header>
+  <noscript>JavaScript を有効にしてください。Please enable JavaScript.</noscript>
+  <h1 id="prompt" tabindex="-1"></h1>
+  <div id="content"></div>
+  <button id="restart" hidden></button>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  let en = location.hash === '#en' || (!location.hash && navigator.language.startsWith('en'));
+  const t = (ja, english) => en ? english : ja;
+  const names = () => t(
+    ['風見', '山手', '緑町', '銀杏', '朝日', '駅前', '並木', '港南', '青空', '川上'],
+    ['Maple', 'Oak Hill', 'Elm', 'Harbor', 'Sunrise', 'Central', 'Pine', 'Orchard', 'Blue Sky', 'River']
+  );
+  const modes = () => t(['全十行を残す', '失敗だけ残す', '今の仕事に要る行を残す'],
+                        ['Show all ten', 'Keep failures only', 'Show what each task needs']);
+  const main = $('content');
+  const shuffle = list => {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  };
+  function node(tag, text = '', id = '') {
+    const n = document.createElement(tag);
+    if (id) n.id = id;
+    n.textContent = text;
+    return n;
+  }
+  function button(text, click, id, primary = false) {
+    const b = node('button', text, id);
+    if (primary) b.className = 'go';
+    b.onclick = click;
+    return b;
+  }
+  function small(text) {
+    const p = node('p', text);
+    p.className = 'small';
+    return p;
+  }
+  let sessions = [], prior = null, picks = [], started = 0, restored = false;
+  function frame(title, focus = true) {
+    main.replaceChildren();
+    $('prompt').textContent = title;
+    if (focus) {
+      $('prompt').focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+  }
+  function preference(before) {
+    const group = node('div', '', 'preferences');
+    modes().forEach((name, i) => {
+      const pick = button(name, () => {
+        if (!before) return receipt(i);
+        prior = i;
+        for (const child of group.children) child.setAttribute('aria-pressed', String(child === pick));
+        $('start').hidden = false;
+      });
+      if (before) pick.setAttribute('aria-pressed', 'false');
+      group.append(pick);
+    });
+    main.append(group);
+  }
+  function intro(focus = true) {
+    sessions = []; prior = null; picks = []; started = 0; restored = false;
+    document.documentElement.lang = en ? 'en' : 'ja';
+    $('heading').textContent = t('朝の本屋　／　二つめの仕事', 'THE BOOKSHOP · SECOND SHIFT');
+    $('language').hidden = false;
+    $('restart').hidden = true;
+    $('restart').textContent = t('記録を消して最初に戻る', 'Clear results and restart');
+    $('language').textContent = t('English', '日本語');
+    frame(t('自分なら、どの一覧で働く？', 'Which list would you work with?'), focus);
+    main.append(node('p', t(
+      '書店に注文書を送ります。まず失敗した宛先を探し、次に帳票と一軒を照合します。先に好きな画面を選んでから、三つとも試してみてください。',
+      'Orders have gone out to ten bookshops. Find a delivery failure, then check one destination against an invoice. Pick your favourite list first. You’ll try all three.'
+    )));
+    preference(true);
+    main.append(small(t(
+      '架空の六日分、各二問。開始すると、回答と経過時間をこの画面だけで集計します。実際の送信、外部通信、端末への保存はありません。',
+      'Six fictional days, two questions each. Start to measure answers and elapsed time in this tab only. No real orders, network requests or saved results.'
+    )));
+    const start = button(t('六日分を試す', 'Start six shifts'), begin, 'start', true);
+    start.hidden = true;
+    main.append(start);
+  }
+  function begin() {
+    $('language').hidden = true;
+    $('restart').hidden = false;
+    sessions = shuffle([0,1,2].flatMap(mode => {
+      const different = Math.random() < 0.5;
+      return [false,true].map(failure => {
+        const [check, problem, other] = shuffle([1,2,3,4,5,6,7,8,9,10]);
+        const shops = shuffle(names());
+        const altered = failure === different;
+        return { mode, shops, failure: failure ? problem : 0, check,
+                 invoice: shops[(altered ? other : check) - 1] };
+      });
+    }));
+    task();
+  }
+  function renderList(day, audit) {
+    const panel = $('list');
+    const table = node('table');
+    const header = table.createTHead().insertRow();
+    for (const title of ['#', t('宛先','Shop'), t('送信','Sent')]) {
+      const th = node('th', title);
+      th.scope = 'col'; header.append(th);
+    }
+    const rows = table.createTBody();
+    day.shops.forEach((shop, i) => {
+      const number = i + 1;
+      const failed = number === day.failure;
+      if (!restored && day.mode !== 0 && !(audit && day.mode === 2 ? number === day.check : failed)) return;
+      const row = rows.insertRow();
+      if (failed) row.className = 'problem';
+      const th = node('th', number);
+      th.scope = 'row';
+      row.append(th);
+      row.insertCell().textContent = shop;
+      row.insertCell().textContent = failed ? t('失敗','No') : t('成功','Yes');
+    });
+    panel.replaceChildren(node('h2', modes()[day.mode], 'mode'), table);
+    if (!rows.rows.length) panel.append(node('p', t('全件成功。失敗はありません。', 'All orders sent. No failures.')));
+    if (rows.rows.length < 10) panel.append(button(t('全十行を見る', 'Show all ten'), () => {
+      restored = true;
+      renderList(day, audit);
+      $('mode').tabIndex = -1;
+      $('mode').focus();
+    }, 'restore'));
+  }
+  function task() {
+    const dayIndex = Math.floor(picks.length / 2);
+    if (dayIndex === sessions.length) {
+      frame(t('明日も使いたいのは？','Which list would you use tomorrow?'));
+      main.append(node('p', t('成績を見る前に、もう一度選んでください。','Choose once more before you see your results.')));
+      preference(false);
+      return;
+    }
+    const audit = picks.length % 2 === 1;
+    const day = sessions[dayIndex];
+    restored = false;
+    frame((dayIndex + 1) + ' / 6　' + (audit ? t('帳票と同じ宛先？','Does the invoice match?') : t('送り直すのは何番？','Which row needs a retry?')));
+    if (audit) {
+      const invoice = node('p',t('帳票　','Invoice　'));
+      invoice.append('#',node('strong', day.check, 'which'),'　',node('strong',day.invoice,'name'));
+      main.append(invoice);
+    } else main.append(node('p',t('失敗は一件かゼロです。','There is one failure or none.')));
+    main.append(node('section', '', 'list'));
+    renderList(day, audit);
+    const controls = node('div');
+    controls.className = 'choices';
+    function record(choice) {
+      const correct = audit ? day.shops[day.check-1] === day.invoice : day.failure;
+      picks.push({mode: day.mode, audit, dayIndex, correct, choice, restored, elapsed: performance.now() - started});
+      task();
+    }
+    if (audit) {
+      controls.append(button(t('同じ','Match'), () => record(true), 'yes'),
+                      button(t('違う','Different'), () => record(false), 'no'));
+    } else {
+      const menu = node('select','','resend');
+      menu.setAttribute('aria-label',t('送り直す番号','Retry row'));
+      menu.add(new Option(t('番号を選ぶ','Choose row'),''));
+      menu.add(new Option(t('なし','None'),'0'));
+      for(let i = 1; i <= 10; i++) menu.add(new Option('#' + i, String(i)));
+      const send = button(t('帳票に進む','Check invoice'),()=>record(Number(menu.value)), 'submit', true);
+      send.disabled = true;
+      menu.onchange = () => { send.disabled = menu.value === ''; };
+      controls.append(menu, send);
+    }
+    main.append(controls);
+    started = performance.now();
+  }
+  function receipt(after) {
+    frame(t('あなたの二つの仕事', 'Your two jobs'));
+    main.append(node('p', t('始める前　','Before　') + modes()[prior]));
+    main.append(node('p', t('六日間の後　','After　') + modes()[after]));
+    const misses = picks.filter(x => x.mode === after && x.correct !== x.choice);
+    main.append(small(misses.length ? t(
+      '明日も使いたい一覧で、四問のうち' + misses.length + '問で答えがずれました。何を一つ戻したら気づけそうですか？',
+      'You missed ' + misses.length + ' of four answers on the list you would keep. What would you bring back to spot the difference?'
+    ) : t(
+      '明日も使いたい一覧では四問とも正解。速さと、また使いたい理由は重なりましたか？',
+      'All four answers on your chosen list were right. Did speed explain why you would use it again?'
+    )));
+    const format = x => typeof x === 'boolean' ? x ? t('同じ','Match') : t('違う','Different') : x ? '#' + x : t('なし','None');
+    modes().forEach((mode, index) => {
+      const slip = node('div');
+      slip.className = 'receipt';
+      slip.append(node('h2', mode));
+      for (const audit of [false, true]) {
+        const rows = picks.filter(x => x.mode === index && x.audit === audit);
+        const seconds = (rows.reduce((sum, x) => sum + x.elapsed, 0)/1000).toFixed(1);
+        const errors = rows.filter(x => x.choice !== x.correct);
+        const opens = rows.filter(x => x.restored).length;
+        slip.append(node('p', (audit ? t('照合','Invoice') : t('再送','Retry')) + '　' + seconds + t('秒','s') +
+          '　' + (2-errors.length) + '/2' + t(' 正解　全行表示 ',' right　Opened all ') + opens + t('回','×')));
+        for (const x of errors) {
+          const error = node('p', t('第','Day ') + (x.dayIndex + 1) + t('日　回答 ','　Chose ') + format(x.choice) +
+            t(' ／ 正解 ',' / Correct ') + format(x.correct));
+          const day = sessions[x.dayIndex];
+          if (audit) error.append(node('div', '#' + day.check + '　' + t('帳票 ','Invoice ') + day.invoice + t(' ／ 送信先 ',' / Sent to ') + day.shops[day.check-1]));
+          error.className = 'mistake';
+          slip.append(error);
+        }
+      }
+      main.append(slip);
+    });
+    const openings = picks.filter(x => x.mode === 1 && x.audit && x.restored).length;
+    main.append(node('strong', t(
+      '失敗だけを残すと、照合に必要な行は二日とも隠れます。あなたが全行を開いたのは' + openings + '回。次の仕事があるなら、何を残しますか？',
+      'The failures-only list hid the invoice row both days. You opened all rows ' + openings + ' times during those checks. What would you keep if you knew the next job?'
+    )));
+    main.append(small(t('秒数は各仕事二回の合計で、読む時間や中断も含みます。順番、慣れ、宛先の違いが影響するため、この六日分で優劣は決まりません。','Times total two attempts per task and include reading and pauses. Order, practice and changing names matter. Six shifts cannot settle which design is best.')));
+  }
+  window.addEventListener('pagehide', () => intro(false));
+  $('language').onclick = () => { en = !en; intro(); };
+  $('restart').onclick = () => intro();
+  intro(false);
+</script>
+</html>
