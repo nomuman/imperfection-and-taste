@@ -44,10 +44,31 @@ for (const lang of ['ja', 'en']) {
     await page.locator('#preferences button').last().click();
     assert.equal(await page.locator('.mistake').count(), 1);
     assert.equal(await page.locator('.receipt').count(), 3);
+    const receipt = await page.locator('.receipt').allTextContents();
+    assert.equal(await page.inputValue('#round'), '0');
+    assert.equal(await page.locator('#round option').count(), 12);
+    // All six invoices can be checked against the exact same orders in each layout.
+    for (let i = 1; i < 12; i += 2) {
+      await page.selectOption('#round', String(i));
+      const invoice = await page.innerText('#sheet strong');
+      await page.selectOption('#view', '2');
+      assert.equal(await page.locator('#sheet tbody tr').count(), 1);
+      const evidence = await page.locator('#sheet tbody tr').innerText();
+      const id = await page.innerText('#sheet tbody th');
+      assert.equal(invoice.match(/#(\d+)/)[1], id);
+      await page.selectOption('#view', '1');
+      assert.ok(!(await page.locator('#sheet tbody th').allTextContents()).includes(id));
+      await page.selectOption('#view', '0');
+      assert.equal(await page.locator('#sheet tbody tr').count(), 10);
+      assert.equal(await page.locator('#sheet tbody tr').nth(Number(id)-1).innerText(), evidence);
+      assert.equal(await page.innerText('#sheet strong'), invoice);
+    }
+    assert.deepEqual(await page.locator('.receipt').allTextContents(), receipt);
     await page.evaluate(() => document.documentElement.style.fontSize = '200%');
     await fits();
     await page.locator('#restart').click();
     assert.equal(await page.locator('.receipt').count(), 0);
+    assert.equal(await page.locator('#revisit').count(), 0);
     assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
     assert.deepEqual(unexpected, []);
   });

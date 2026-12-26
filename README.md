@@ -6,8 +6,8 @@ AIが作った画面から、説明を一行消す。誰のために、何を残
 
 十軒の書店に注文書を送った。一軒だけ失敗。成功した九行は、もう消していい？　[手元で試す](experiments/ten-rows.html)（ダウンロードしてブラウザで開く）
 
-**[二つめの仕事を始める](experiments/second-shift.html)**　全行を残す？　失敗行だけにする？　先に一つ選んで、架空の六日間を働いてみてください。明日も使いたい一覧を選んだあと、自分が見落とした一行に戻れます。ファイルを一つダウンロードするだけで、オフラインで動きます。
+**[二つめの仕事を始める](experiments/second-shift.html)**　全行を残す？　失敗行だけにする？　先に一つ選んで、架空の六日間を働いてみてください。明日も使いたい一覧を選んだあと、見落とした日の注文をそのままに、一覧だけを替えて見直せます。ファイルを一つダウンロードするだけで、オフラインで動きます。
 
-**[Work six shifts at a bookshop](experiments/second-shift.html)** — Download the HTML file and open it in a browser. Choose English. Find failed orders, then check an invoice on the very same list. Would you keep the screen you picked before your first shift? Your choices and times stay in memory until you leave or reset.
+**[Work six shifts at a bookshop](experiments/second-shift.html)** — Download the HTML file and open it in a browser. Choose English. Find failed orders, then check an invoice on the very same list. Would you keep the screen you picked before your first shift? Replay a shift with the same orders in a different layout. Your choices and times stay in memory until you leave or reset.
 
 [HABUKUを使う](skills/README.md)　／　[研究記録の目次](notes/README.md)　／　[文献目録](references/README.md)
