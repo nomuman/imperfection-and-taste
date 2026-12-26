@@ -234,7 +234,7 @@
         const errors = rows.filter(x => x.choice !== x.correct);
         const opens = rows.filter(x => x.restored).length;
         slip.append(node('p', (audit ? t('照合','Invoice') : t('再送','Retry')) + '　' + seconds + t('秒','s') +
-          '　' + (2-errors.length) + '/2' + t(' 正解　全行表示 ',' right　Opened all ') + opens + t('回','×')));
+          '　' + (2-errors.length) + '/2' + t(' 正解　全行を開いた回数 ',' right　Times you opened all rows ') + opens + t('回','×')));
         for (const x of errors) {
           const error = node('p', t('第','Day ') + (x.dayIndex + 1) + t('日　回答 ','　Chose ') + format(x.choice) +
             t(' ／ 正解 ',' / Correct ') + format(x.correct));
