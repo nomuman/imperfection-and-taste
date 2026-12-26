@@ -20,12 +20,14 @@ for (const lang of ['ja', 'en']) {
     await page.locator('#start').click();
     const seen = {};
     let opened = 0;
+    const history = [];
     for (let i = 0; i < 6; i++) {
       const style = await page.locator('#mode').innerText();
       const failed = page.locator('tr.problem th');
       const correct = await failed.count() ? await failed.innerText() : '0';
       (seen[style] ??= []).push(correct);
       await page.locator('#resend').selectOption(i === 0 ? correct === '0' ? '1' : '0' : correct);
+      history.push([await page.locator('#resend option:checked').innerText(), await page.locator('#resend option[value="' + correct + '"]').innerText()]);
       await page.locator('#submit').click();
       const which = await page.locator('#which').innerText();
       const name = await page.locator('#name').innerText();
@@ -36,7 +38,9 @@ for (const lang of ['ja', 'en']) {
       }
       const match = (await row.locator('td').first().innerText()) === name;
       await fits();
-      await page.locator(match ? '#yes' : '#no').click();
+      const reply = page.locator(match ? '#yes' : '#no');
+      history.push([await reply.innerText(),await reply.innerText()]);
+      await reply.click();
     }
     assert.equal(Object.keys(seen).length, 3);
     assert.ok(Object.values(seen).every(v => v.length === 2 && v.filter(x => x === '0').length === 1));
@@ -47,6 +51,13 @@ for (const lang of ['ja', 'en']) {
     const receipt = await page.locator('.receipt').allTextContents();
     assert.equal(await page.inputValue('#round'), '0');
     assert.equal(await page.locator('#round option').count(), 12);
+    for (const [i, [given, expected]] of history.entries()) {
+      await page.selectOption('#round',String(i));
+      assert.ok((await page.innerText('#given')).endsWith(given));
+      assert.ok(await page.isHidden('#expected'));
+      await page.locator('#sheet summary').press('Enter');
+      assert.equal(await page.innerText('#expected'),expected);
+    }
     // All six invoices can be checked against the exact same orders in each layout.
     for (let i = 1; i < 12; i += 2) {
       await page.selectOption('#round', String(i));
