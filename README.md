@@ -4,4 +4,6 @@ AIが作った画面から、説明を一行消す。誰のために、何を残
 
 [迷う時間は省く。味わう時間は残す。](notes/2026-12-23-shingon.md)
 
+十軒の書店に注文書を送った。一軒だけ失敗。成功した九行は、もう消していい？　[手元で試す](experiments/ten-rows.html)（ダウンロードしてブラウザで開く）
+
 [HABUKUを使う](skills/README.md)　／　[研究記録の目次](notes/README.md)　／　[文献目録](references/README.md)

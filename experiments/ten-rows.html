@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>十行のうち、何行残す？ ｜ 省く実験</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #faf8f1; color: #252c29; font: 1rem/1.65 system-ui, sans-serif }
+  main { width: min(100% - 2rem, 36rem); margin: 2rem auto 4rem }
+  header, h1 { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif }
+  header { border-top: 3px solid; padding-top: .6rem; font-size: .9rem; letter-spacing: .12em }
+  h1 { font-size: clamp(1.4rem, 5.6vw, 2.1rem); margin: 1.5rem 0 .5rem; line-height: 1.5 }
+  p { margin: .5rem 0 }
+  label, button, summary { cursor: pointer; min-height: 2.75rem; color: inherit }
+  label { display: inline-flex; gap: .5rem; align-items: center }
+  input { width: 1.25rem; height: 1.25rem; accent-color: #185547; margin: 0 }
+  :focus-visible { outline: 3px solid #166695; outline-offset: 3px }
+  section { margin-block: 1.25rem; padding: 1rem clamp(.75rem, 3vw, 1.5rem); background: white;
+            border: 1px solid #d6d6ca; box-shadow: 0 .25rem 0 #eeeade }
+  h2 { font-size: 1rem; margin: 0 }
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center }
+  #count { color: #48574f; font-variant-numeric: tabular-nums }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed }
+  th, td { padding: .42rem .15rem; text-align: left; border-top: 1px solid #e2e1d9; font-weight: normal }
+  thead th { color: #46564f; font-size: .875rem }
+  th:first-child { width: 18%; font-variant-numeric: tabular-nums }
+  th:last-child { width: 26% }
+  .failed { background: #fff2e9; color: #932d0f }
+  .failed td, .failed th { font-weight: 700 }
+  .muted, footer { color: #535e56; font-size: .9rem }
+  button { background: #185547; color: #fff; padding: .65rem 1.2rem; border: none;
+           font: inherit; border-radius: .25rem; text-align: left }
+  summary { padding-block: .6rem; font-weight: bold }
+  details { margin-top: 1rem; border-block: 1px solid #cbcbbd }
+  details p { margin-bottom: 1rem }
+  footer { margin-top: 1.4rem }
+</style>
+<main>
+  <header>省く実験　／　朝の本屋</header>
+  <h1>十行のうち、何行残す？</h1>
+  <noscript>この見本を操作するにはJavaScriptを有効にしてください。</noscript>
+  <p id="task" tabindex="-1">昨日、注文書の送信に失敗したのはどの書店？</p>
+  <section aria-labelledby="ledger">
+    <h2 id="ledger">昨日の送信記録</h2>
+    <div class="tools">
+      <span id="count" role="status"></span>
+      <label><input type="checkbox" id="compact">成功した行を隠す</label>
+    </div>
+    <table aria-labelledby="ledger">
+      <thead><tr><th scope="col">順番</th><th scope="col">宛先</th><th scope="col">送信</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="empty" hidden>すべて送信できました。</p>
+  </section>
+  <button id="change" type="button">次の仕事を引き受ける</button>
+  <div id="extra" hidden>
+    <details>
+      <summary>二つの仕事を振り返る</summary>
+      <p><span id="answer"></span>六番目は山手書店。帳票の「山下書店」と一字違います。</p>
+      <p id="lesson"></p>
+    </details>
+    <label><input type="checkbox" id="all">もし、全件成功していたら</label>
+    <p class="muted">失敗が一件もない日にも、二つの仕事を試せます。</p>
+  </div>
+  <footer>架空の書店と送信記録を使った見本です。通信や保存はしません。</footer>
+</main>
+<script>
+  const shops = ['風見書店', '緑町書店', '駅前書房', '銀杏書店', '坂の上書房',
+                 '山手書店', '六角書店', '岬書店', '朝日書房', '並木書店'];
+  const compact = document.querySelector('#compact');
+  const all = document.querySelector('#all');
+  const change = document.querySelector('#change');
+  const extra = document.querySelector('#extra');
+  const rows = document.querySelector('tbody');
+  let checking = false;
+
+  function render() {
+    const failures = all.checked ? 0 : 1;
+    rows.replaceChildren();
+    shops.forEach((shop, index) => {
+      const failed = !all.checked && index === 7;
+      if (compact.checked && !failed) return;
+      const row = rows.insertRow();
+      if (failed) row.className = 'failed';
+      const number = document.createElement('th');
+      number.scope = 'row';
+      number.textContent = String(index + 1).padStart(2, '0');
+      row.append(number);
+      row.insertCell().textContent = shop;
+      row.insertCell().textContent = failed ? '失敗' : '成功';
+    });
+    document.querySelector('#count').textContent =
+      '全' + shops.length + '件・失敗' + failures + '件・表示' + rows.rows.length + '件';
+    document.querySelector('#answer').textContent = all.checked
+      ? '送信の失敗はゼロ。' : '送信に失敗したのは八番目の岬書店。';
+    document.querySelector('#lesson').textContent = all.checked
+      ? '送信がすべて成功しても、送る相手が合っているかは確かめないとわかりません。'
+      : '送り直すときには読み飛ばせる九行。帳票を確かめるとき、その中の一行が必要になりました。';
+    document.querySelector('#empty').hidden = rows.rows.length > 0;
+  }
+
+  change.addEventListener('click', () => {
+    checking = !checking;
+    document.querySelector('#task').textContent = checking
+      ? '帳票の六番目は「山下書店」。送信記録と同じですか？'
+      : '昨日、注文書の送信に失敗したのはどの書店？';
+    change.textContent = checking ? '最初の仕事に戻る' : '次の仕事を引き受ける';
+    extra.hidden = false;
+    document.querySelector('details').open = false;
+    document.querySelector('#task').focus();
+  });
+  compact.addEventListener('change', render);
+  all.addEventListener('change', render);
+  render();
+</script>
+</html>
